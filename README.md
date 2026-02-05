@@ -31,7 +31,7 @@
 ```bash
 # Клонируйте репозиторий
 git clone https://github.com/asysoev-dev/weather_test.git
-cd sds_test
+cd weather_test
 
 # Установите зависимости
 npm install
