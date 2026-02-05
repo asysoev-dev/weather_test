@@ -7,9 +7,19 @@ export {}
 
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
+    ElAutocomplete: typeof import('element-plus/es')['ElAutocomplete']
+    ElButton: typeof import('element-plus/es')['ElButton']
+    ElDialog: typeof import('element-plus/es')['ElDialog']
     ElIcon: typeof import('element-plus/es')['ElIcon']
+    ElLink: typeof import('element-plus/es')['ElLink']
+    ElOption: typeof import('element-plus/es')['ElOption']
+    ElSelect: typeof import('element-plus/es')['ElSelect']
     WeatherBlock: typeof import('./src/components/WeatherBlock.vue')['default']
+    WeatherDialog: typeof import('./src/components/WeatherDialog.vue')['default']
     WeatherFooter: typeof import('./src/components/WeatherFooter.vue')['default']
     WeatherHeader: typeof import('./src/components/WeatherHeader.vue')['default']
+  }
+  export interface ComponentCustomProperties {
+    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }

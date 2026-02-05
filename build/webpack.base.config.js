@@ -1,29 +1,30 @@
-const { resolve } = require("path");
-const HTMLWebpackPlugin = require("html-webpack-plugin");
-const { VueLoaderPlugin } = require("vue-loader");
-const { DefinePlugin } = require("webpack");
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const TerserPlugin = require("terser-webpack-plugin");
-const AutoImport = require("unplugin-auto-import/webpack");
-const Components = require("unplugin-vue-components/webpack");
-const { ElementPlusResolver } = require("unplugin-vue-components/resolvers");
+const { resolve } = require('path');
+const HTMLWebpackPlugin = require('html-webpack-plugin');
+const { VueLoaderPlugin } = require('vue-loader');
+const { DefinePlugin } = require('webpack');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
+const AutoImport = require('unplugin-auto-import/webpack');
+const Components = require('unplugin-vue-components/webpack');
+const { ElementPlusResolver } = require('unplugin-vue-components/resolvers');
+const Dotenv = require('dotenv-webpack');
 
 const commonConfig = (isProduction) => ({
-  entry: "./src/main.ts",
+  entry: './src/main.ts',
   output: {
-    filename: "js/[name].[contenthash:6].js",
-    assetModuleFilename: "assets/[name]_[hash][ext]",
-    path: resolve(__dirname, "../dist"),
+    filename: 'js/[name].[contenthash:6].js',
+    assetModuleFilename: 'assets/[name]_[hash][ext]',
+    path: resolve(__dirname, '../dist'),
     clean: true,
   },
   resolve: {
-    extensions: [".ts", ".js"],
+    extensions: ['.ts', '.js'],
     alias: {
-      "@": resolve(__dirname, "../src"),
+      '@': resolve(__dirname, '../src'),
     },
   },
   optimization: {
-    moduleIds: "deterministic",
+    moduleIds: 'deterministic',
     runtimeChunk: true,
     minimize: true,
     minimizer: [
@@ -36,17 +37,17 @@ const commonConfig = (isProduction) => ({
     rules: [
       {
         test: /\.vue$/,
-        use: "vue-loader",
+        use: 'vue-loader',
       },
       {
         test: /\.([jt]sx?)?$/,
         exclude: /node_modules/,
         use: {
-          loader: "swc-loader",
+          loader: 'swc-loader',
           options: {
             jsc: {
               parser: {
-                syntax: "typescript",
+                syntax: 'typescript',
               },
             },
             minify: true,
@@ -56,11 +57,11 @@ const commonConfig = (isProduction) => ({
       {
         test: /\.s?css$/,
         use: [
-          isProduction ? MiniCssExtractPlugin.loader : "style-loader",
-          "css-loader",
-          "postcss-loader",
+          isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
+          'css-loader',
+          'postcss-loader',
           {
-            loader: "sass-loader",
+            loader: 'sass-loader',
             options: {
               additionalData: `
                 @use "@/style/_var.scss" as *;
@@ -72,9 +73,9 @@ const commonConfig = (isProduction) => ({
       {
         test: /\.(jpe?g|png|gif|svg|bmp|tiff)$/,
         exclude: /node_modules/,
-        type: "asset",
+        type: 'asset',
         generator: {
-          filename: "assets/images/[name]_[hash][ext]",
+          filename: 'assets/images/[name]_[hash][ext]',
         },
         parser: {
           dataUrlCondition: {
@@ -85,17 +86,18 @@ const commonConfig = (isProduction) => ({
       {
         test: /\.(otf|eot|woff2?|ttf|svg)$/,
         exclude: /node_modules/,
-        type: "asset",
+        type: 'asset',
         generator: {
-          filename: "assets/fonts/[name]_[hash][ext]",
+          filename: 'assets/fonts/[name]_[hash][ext]',
         },
       },
     ],
   },
   plugins: [
+    new Dotenv(),
     new HTMLWebpackPlugin({
-      template: "./index.html",
-      favicon: resolve(__dirname, "../public/favicon.ico"),
+      template: './index.html',
+      favicon: resolve(__dirname, '../public/favicon.ico'),
     }),
     new DefinePlugin({
       __VUE_PROD_DEVTOOLS__: false,
@@ -104,7 +106,7 @@ const commonConfig = (isProduction) => ({
     }),
     new VueLoaderPlugin(),
     new MiniCssExtractPlugin({
-      filename: "style/[name].[contenthash:6].css",
+      filename: 'style/[name].[contenthash:6].css',
     }),
     AutoImport({
       resolvers: [ElementPlusResolver()],
