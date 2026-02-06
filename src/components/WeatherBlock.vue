@@ -25,8 +25,8 @@
 
 <template>
   <main
-    class="weather__block"
     v-loading="isWeatherLoading"
+    class="weather__block"
     element-loading-text="Загрузка погодных данных..."
   >
     <div class="weather__widget">
@@ -43,9 +43,7 @@
           <strong>{{ humidity }} %</strong> влажность
         </div>
       </div>
-      <div v-if="!weather" class="weather__widget_empty">
-        Нет данных о погоде
-      </div>
+      <div v-if="!weather" class="weather__widget_empty">Нет данных о погоде</div>
     </div>
   </main>
 </template>

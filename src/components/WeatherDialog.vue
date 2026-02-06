@@ -66,7 +66,12 @@
 </script>
 
 <template>
-  <el-dialog v-model="isShowCityDialog" title="Выбор населенного пункта" width="90%">
+  <el-dialog
+    v-model="isShowCityDialog"
+    title="Выбор населенного пункта"
+    align-center
+    class="wheather__dialog"
+  >
     <el-select
       v-if="!currentCity && currentCities.length"
       v-model="localCityData"
@@ -99,3 +104,12 @@
     </template>
   </el-dialog>
 </template>
+
+<style lang="scss">
+  .wheather__dialog {
+    width: 50%;
+    @media (max-width: 480px) {
+      width: 90%;
+    }
+  }
+</style>

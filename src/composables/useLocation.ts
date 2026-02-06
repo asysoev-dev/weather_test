@@ -30,7 +30,8 @@ export function useLocation() {
       if (err instanceof GeolocationPositionError) {
         switch (err.code) {
           case err.PERMISSION_DENIED:
-            errorMessage = 'Доступ к геолокации запрещен. Разрешите доступ в настройках браузера, либо воспользуйтесь ручным поиском';
+            errorMessage =
+              'Доступ к геолокации запрещен. Разрешите доступ в настройках браузера, либо воспользуйтесь ручным поиском';
             break;
           case err.POSITION_UNAVAILABLE:
             errorMessage = 'Информация о местоположении недоступна';
